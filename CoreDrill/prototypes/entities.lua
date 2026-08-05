@@ -1,16 +1,40 @@
 local drill_pipecovers = pipecoverspictures()
 
-local drill_fluid_boxes = {
+local drill_fluid_boxes = { -- input & output are different; not too big of a deal as we are trying to force 1-per-surface anyway
   {
     production_type = "input",  
     pipe_covers = drill_pipecovers,
     volume = 1000,
     pipe_connections = 
       {
-        { direction = defines.direction.west, position = {-5, 3} },
-		{ direction = defines.direction.west, position = {-5, -3} },
-        { direction = defines.direction.east, position = {5, -3} },
-        { direction = defines.direction.east, position = {5, 3} },
+		{ direction = defines.direction.west, position = {-5, -3} }
+      },    
+  },
+  {
+    production_type = "input",  
+    pipe_covers = drill_pipecovers,
+    volume = 1000,
+    pipe_connections = 
+      {
+        { direction = defines.direction.east, position = {5, 3} }
+      },    
+  },
+  {
+    production_type = "output",  
+    pipe_covers = drill_pipecovers,
+    volume = 200,
+    pipe_connections = 
+      {
+        { direction = defines.direction.west, position = {-5, 3} }
+      },    
+  },
+  {
+    production_type = "output",  
+    pipe_covers = drill_pipecovers,
+    volume = 200,
+    pipe_connections = 
+      {
+        { direction = defines.direction.east, position = {5, -3} }
       },    
   }
 }
@@ -21,8 +45,11 @@ data:extend({
     name = "core-drill",
     icon = "__CoreDrill__/graphics/icons/ancient-drill.png",
     icon_size = 64,
-    flags = {"placeable-neutral", "placeable-player", "player-creation"},
-    minable = {mining_time = 0.5, result = "core-drill"},
+    flags = {"placeable-neutral", "placeable-player", "player-creation", "hide-alt-info"},
+    minable = {
+		mining_time = 0.5, 
+		result = "core-drill"
+	},
     max_health = 150,
     corpse = "big-remnants",
     dying_explosion = "nuke-explosion",
@@ -156,5 +183,13 @@ data:extend({
 	selection_box = {{-5.5, -5.5}, {5.5, 5.5}},
 	storage_output_offset = {0, 5.6}, 
 	vector_to_place_result = {0, 5.75},
+    surface_conditions =
+    {
+      {
+        property = "pressure",
+        min = 0,
+        max = 0
+      }
+    },
   }
 })

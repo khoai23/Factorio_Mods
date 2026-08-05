@@ -1,9 +1,12 @@
 {
-    "name": "CoreDrill",
-    "version": "1.0.0",
-    "title": "Core Drill",
-    "author": "khoai23",
-    "factorio_version": "2.0",
-    "dependencies": ["base >= 1.1"],
-    "description": "Add a special drill."
-  }
+  "name": "CoreDrill",
+  "version": "0.1.2",
+  "title": "Core Drill",
+  "author": "khoai23",
+  "factorio_version": "2.0",
+  "dependencies": [
+    "base >= 1.1",
+    "space-age >= 2.0.0"
+  ],
+  "description": "Add a special drill that doesn't require resource patch."
+}

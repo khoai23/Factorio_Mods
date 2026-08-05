@@ -1,3 +1,4 @@
+-- TODO should use planetary researches instead in SA.
 local unit = {
     count = 500,
     ingredients = {
@@ -12,7 +13,7 @@ local unit = {
 
 local prerequisites 
 if mods["space-age"] then 
-	prerequisites = {"big-mining-drill"}
+	prerequisites = {"quantum-processor"}
 else
 	prerequisites = {"electric-engine"}
 end

@@ -17,11 +17,11 @@ Massive drill that can be placed anywhere (not on ore patch). Balance should be 
 Use the giant mining drill asset & sound from the AncientDrill mod (itself from Hurricane asset)
 
 Current planned features:
-- [ ] Placeable on non-ore patch (taken from UberDrill logic, actually is an assembler type thing).
+- [x] Placeable on non-ore patch (taken from UberDrill logic, actually is an assembler type thing).
+- [x] Use different recipes on each surface (have a `Super` version that can give Nauvis reason to not have to leave).
 - [ ] Unplacable in space, landfill, foundation etc.
 - [ ] Affected by mining prod (not necessary?)
 - [ ] Limited to 1 per surface 
-- [ ] Use different recipes on each surface.
 
 Available in the `CoreDrill` folder.
 

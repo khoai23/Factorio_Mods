@@ -10,6 +10,6 @@ data:extend({
     place_result = "core-drill",
     stack_size = 5,
 	default_import_location = mods["space-age"] and "nauvis" or nil,
-	weight = 200*kg
+	weight = 1000*kg
   },
 })
