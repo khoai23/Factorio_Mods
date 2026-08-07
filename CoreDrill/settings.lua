@@ -12,5 +12,11 @@ data:extend({
         setting_type = "startup",
 		default_value = 1,
 		minimum_value = 0, -- 0 = unlimited
+    },
+	{
+        type = "bool-setting",
+        name = "core-drill-mining-research",
+        setting_type = "startup",
+		default_value = true
     }
 })

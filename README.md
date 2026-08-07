@@ -14,14 +14,15 @@ There are several points of Factorio that I'd prefer differently:
 
 Massive drill that can be placed anywhere (not on ore patch). Balance should be either very costly or can only place 1 per surface (akin to cargo landing pad).
 
-Use the giant mining drill asset & sound from the AncientDrill mod (itself from Hurricane asset)
+Use the giant mining drill asset & sound from the AncientDrill mod (itself from Hurricane asset). This one is buggy but still quite lovely.
 
 Current planned features:
 - [x] Placeable on non-ore patch (taken from UberDrill logic, actually is an assembler type thing).
 - [x] Use different recipes on each surface (have a `Super` version that can give Nauvis reason to not have to leave).
 - [ ] Unplacable in space, landfill, foundation etc.
-- [ ] Affected by mining prod (not necessary?)
-- [ ] Limited to 1 per surface 
+- [x] Affected by mining prod (not necessary?)
+- [x] Limited to 1 per surface (look somewhat jank atm)
+- [ ] Visual & Animation fix (pipes doesn't connect correctly, still jank if it doesn't run in proper loop)
 
 Available in the `CoreDrill` folder.
 
@@ -39,8 +40,8 @@ Current plan:
 
 2 idea atm
 
-1. Specialist building that can craft all planet specific `structure` (can't do belts or stack inserters etc).
-2. Engine/Drill/Robot specialist, not sure what's the use with a same name mod already exist & no real use of this branch in vanilla.
+1. Specialist building that can craft all planet specific `structure` (can't do belts or stack inserters etc). This can use the `Quantum Lab` visual, owning to the fact it has that coil-looking thing that can sorta pretend to be an environment replacement. Maybe do ALL things that can require planet-specific instead?
+2. Engine/Drill/Robot specialist, not sure what's the use with a same name mod already exist & no real use of this branch in vanilla. This likely will use the `Gravity Assembler` visual.
 
 Can be restricted to space, but that's an old trick. No further plan until decision
 
@@ -49,3 +50,9 @@ Can be restricted to space, but that's an old trick. No further plan until decis
 Ideally allow growing algae/fungi that result in bioflux, because screw Gleba. The recipe should consume a boatload of wood to justify the use of agri towers on Nauvis.
 
 Consider if there should be a wood producing recipe as well to be used on Vulcanus, so carbon production there can be offloaded to this in small amount.
+
+# Scripting
+
+Inevitably this has some helper in python:
+- `compile.py`: Select one of the available mod and run to compile to ZIP\_STORED. If minor/major changes had been made, use `-c` 1/2/3 to indicate.
+- `image_blender.py`: Create recipe image using base one. Make sure to set up the `input_folder` via the `config` mode toward all the location that contains icon (`{mod_name}/graphics/icons`). Allow up to 4 secondary icons around a primary one.

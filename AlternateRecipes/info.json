@@ -1,0 +1,12 @@
+{
+  "name": "AlternateRecipes",
+  "version": "0.0.1",
+  "title": "Alternate Recipes",
+  "author": "khoai23",
+  "factorio_version": "2.0",
+  "dependencies": [
+    "base >= 1.1",
+    "space-age >= 2.0.0"
+  ],
+  "description": "Adding new recipes to make planets & space platforms self-sustaining."
+}

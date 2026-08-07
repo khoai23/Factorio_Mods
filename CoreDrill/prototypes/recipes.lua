@@ -29,7 +29,7 @@ data:extend({
 		energy_required = 1,
 		category = "drill-crafting-category",
 		subgroup = "raw-material",
-		icon = "__base__/graphics/icons/uranium-ore.png",
+		icon = "__CoreDrill__/graphics/icons/super_recipe.png",
 		icon_size = 64,
 		ingredients = {
 			{type = "fluid", name = "lubricant", amount = 25}
@@ -50,7 +50,7 @@ data:extend({
 		energy_required = 1,
 		category = "drill-crafting-category",
 		subgroup = "raw-material",
-		icon = "__base__/graphics/icons/uranium-ore.png",
+		icon = "__CoreDrill__/graphics/icons/nauvis_recipe.png",
 		icon_size = 64,
 		ingredients = {
 			{type = "fluid", name = "lubricant", amount = 25}
@@ -70,7 +70,7 @@ data:extend({
 		energy_required = 1,
 		category = "drill-crafting-category",
 		subgroup = "raw-material",
-		icon = "__space-age__/graphics/icons/holmium-ore.png",
+		icon = "__CoreDrill__/graphics/icons/fulgora_recipe.png",
 		icon_size = 64,
 		ingredients = {
 			{type = "fluid", name = "lubricant", amount = 25}
@@ -88,13 +88,14 @@ data:extend({
 		energy_required = 1,
 		category = "drill-crafting-category",
 		subgroup = "raw-material",
-		icon = "__base__/graphics/icons/wood.png",
+		icon = "__CoreDrill__/graphics/icons/gleba_recipe.png",
 		icon_size = 64,
 		ingredients = {
 			{type = "fluid", name = "lubricant", amount = 25}
 		},
 		results = {
 			{type = "item",  name = "coal", amount = 4, probability = 0.12 },
+			{type = "item",  name = "stone", amount = 4, probability = 0.36 },
 			{type = "item",  name = "wood", amount = 8 },
 			{type = "item",  name = "carbon-fiber", amount = 4, probability = 0.08 },
 		}
@@ -106,7 +107,7 @@ data:extend({
 		energy_required = 1,
 		category = "drill-crafting-category",
 		subgroup = "raw-material",
-		icon = "__space-age__/graphics/icons/tungsten-ore.png",
+		icon = "__CoreDrill__/graphics/icons/vulcanus_recipe.png",
 		icon_size = 64,
 		ingredients = {
 			{type = "fluid", name = "lubricant", amount = 25},
@@ -125,7 +126,7 @@ data:extend({
 		energy_required = 1.25,
 		category = "drill-crafting-category",
 		subgroup = "raw-material",
-		icon = "__space-age__/graphics/icons/lithium.png",
+		icon = "__CoreDrill__/graphics/icons/aquilo_recipe.png",
 		icon_size = 64,
 		ingredients = {
 			{type = "fluid", name = "lubricant", amount = 25}
