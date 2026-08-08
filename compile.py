@@ -1,10 +1,45 @@
 """Used to compile the mods """
 
-import os
+from datetime import datetime
+import os, io
 import zipfile
 
 import logging
 logger = logging.getLogger()
+
+SEPARATOR = "-" * 20
+CHANGE_FORMAT = """
+Version: {version}
+Date: {date}
+  {message}
+"""
+
+def edit_changelog(path: str, change_desc: str, version: str):
+    """Get and edit the changelog for the mod for the specific version. If the entry is found, edit it; if not create new.
+    If new, the data will always be appended on top. TODO consider if want to trim past 20 changes or so."""
+    logger.debug(f"Updating changelog at {path} with {version}: {change_desc}")
+    if os.path.isfile(path):
+        with io.open(path, "r") as old:
+            old_data = old.read()
+        changes = old_data.split(SEPARATOR) if SEPARATOR in old_data else [old_data]
+    else:
+        changes = []
+    new_change = CHANGE_FORMAT.format(version=version, date=datetime.now().strftime("%d %b %Y"), message=change_desc)
+
+    # only check for latest version very crudely
+    if len(changes) and version in changes[0]:
+        logger.info(f"Found old data for {version}, this is replaced.")
+        logger.debug(changes[0].strip())
+        changes[0] = new_change 
+    else:
+        changes.insert(0, new_change)
+    # put back into file
+    true_separator = "\n" + SEPARATOR + "\n"
+    new_data = true_separator.join((c.strip() for c in changes))
+    with io.open(path, "w") as new:
+        new.write(new_data)
+
+
 
 def zip_folder_store_mode(folder_path, output_zip_path):
     # Create a ZipFile object in write mode with ZIP_STORED (Store mode)
@@ -22,8 +57,10 @@ def zip_folder_store_mode(folder_path, output_zip_path):
 if __name__ == "__main__":
     import argparse, json, io
     parser = argparse.ArgumentParser(prog="Factorio Zipper", description="Zipping factorio mods on this level.")
-    parser.add_argument("-m", "--mod", type=str, choices=["CoreDrill", "Greenhouse", "QuantumLab", "all"], default="all", help="Mod to zip; can use `all` to zip everything.")
+    parser.add_argument("-m", "--mod", type=str, choices=["CoreDrill", "AlternateRecipes", "Greenhouse", "QuantumLab", "all"], default="all", help="Mod to zip; can use `all` to zip everything.")
     parser.add_argument("-c", "--increment", type=int, default=0, help="Increment the version number before zipping. 3-2-1 is for {version}.{major_revision}.{minor_revision} format.")
+    parser.add_argument("-l", "--changelog", type=str, default=None, help="Put in the changelog message for the current version. If used with -c, this write the log on the changed version.")
+    parser.add_argument("-o", "--extra_output_path", type=str, default=None, help="If specified, also put a copy of the mod at this folder.")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO)
@@ -44,7 +81,16 @@ if __name__ == "__main__":
         # update with the new version number
         with io.open(os.path.join(mod_folder, "info.json"), "w", encoding="utf-8") as infofile:
             json.dump(info, infofile, indent=2)
+    if args.changelog:
+        changelog_path = os.path.join(mod_folder, "changelog.txt")
+        edit_changelog(changelog_path, args.changelog, version)
+
     # store the file again 
     mod_file = f"{mod_folder}_{version}.zip"
     zip_folder_store_mode(mod_folder, mod_file)
+    if args.extra_output_path:
+        import shutil
+        extra_output_path = os.path.join(args.extra_output_path, mod_file)
+        shutil.copyfile(mod_file, extra_output_path)
+        logger.info(f"Copied {mod_file} to {extra_output_path}")
     logger.info("Finished.")

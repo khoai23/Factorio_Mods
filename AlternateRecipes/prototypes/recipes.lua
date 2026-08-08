@@ -11,7 +11,7 @@ local wood_landfill_recipe = { -- making landfill with wood + steel + stone; thi
 	{
 	  {type = "item", name = "stone", amount = 10}, --trade 40 stone for 20 wood + 2 steel
 	  {type = "item", name = "wood", amount = 20},
-	  {type = "item", name = "steel", amount = 2},
+	  {type = "item", name = "steel-plate", amount = 2},
 	},
 	results = {{type="item", name="landfill", amount=1}}
 }
@@ -19,7 +19,7 @@ local wood_landfill_recipe = { -- making landfill with wood + steel + stone; thi
 local pyrolysis_recipe = { -- wood-to-coal recipe, this uses smelting class so furnace can produce. This should be a net loss recipe regarding power (50% in energy base, so electric furnace only recoup up to 75% of energy + all the electricity)
 	type = "recipe",
     name = "pyrolysis-recipe",
-    category = "smelting"
+    category = "smelting",
     auto_recycle = false,
     energy_required = 6.4,
     ingredients = {{type = "item", name = "wood", amount = 4}},
@@ -36,15 +36,15 @@ if mods["space-age"] then
 		{ -- rotting wood -> spoilage (5 w -> 10 spoilage atm). Used for powering the rest of the organic chain on Nauvis
 			type = "recipe",
 			name = "wood-rotting",
-			icon = "__space-age__/graphics/icons/spoilage.png", --placeholder, TODO make own.
+			icon = "__AlternateRecipes__/graphics/icons/wood_rotting.png",
 			category = "organic",
 			subgroup = "agriculture-products",
 			order = "a[organic-products]-z[wood-rotting]",
 			auto_recycle = false,
 			energy_required = 12,
 			ingredients =
-			{
-			  {type = "item", name = "spoilage", amount = 10, ignored_by_stats = 10}
+			{ --TODO add water?
+			  {type = "item", name = "spoilage", amount = 10, ignored_by_stats = 10},
 			  {type = "item", name = "wood", amount = 5}
 			},
 			results =
@@ -62,7 +62,7 @@ if mods["space-age"] then
 		{ -- fish -> bioflux (1 fish -> 2 flux); since the ratio when using fish/flux to make nutrient is (2:5), this is reduced to require prod bonus + biochamber to gain more
 			type = "recipe",
 			name = "fish-to-bioflux",
-			icon = "__space-age__/graphics/icons/bioflux.png", --placeholder, TODO make own.
+			icon = "__AlternateRecipes__/graphics/icons/fish_to_bioflux.png",
 			category = "organic",
 			subgroup = "agriculture-products",
 			order = "a[organic-products]-g[bioflux]",
@@ -70,7 +70,7 @@ if mods["space-age"] then
 			enabled = false,
 			allow_productivity = true,
 			energy_required = 2,
-			ingredients = {{type = "item", name = "fish", amount = 1}},
+			ingredients = {{type = "item", name = "raw-fish", amount = 1}},
 			results = {{type="item", name="bioflux", amount=2}},
 			crafting_machine_tint =
 			{
@@ -82,7 +82,7 @@ if mods["space-age"] then
 		{ -- 2 ore -> 100 solution -> 5 plates (no prod involved yet); so this will get 1 ore -> 1 plates (plus the )to penalize. Default to 'cryogenics'; consider if this should be in chemistry-or-cryogenics instead
 			type = "recipe",
 			name = "direct-holmium-plate",
-			icon = "__base__/graphics/icons/holmium-plate.png", --placeholder, TODO make own.
+			icon = "__AlternateRecipes__/graphics/icons/direct_holmium.png",
 			category = "cryogenics",
 			subgroup = "fulgora-processes",
 			auto_recycle = false,
@@ -111,13 +111,13 @@ if mods["space-age"] then
 			category = "metallurgy",
 			subgroup = "vulcanus-processes",
 			order = "b[casting]-f[engine]",
-			icon = "__base__/graphics/icons/engine-unit.png", --placeholder, TODO make own.
+			icon = "__AlternateRecipes__/graphics/icons/cast_engine_unit.png",
 			enabled = false,
 			ingredients = {{type = "fluid", name = "molten-iron", amount = 80}},
 			energy_required = 12,
 			allow_decomposition = false,
 			auto_recycle = false,
-			results = {{type = "item", name = "engine-unit", amount = 1}}
+			results = {{type = "item", name = "engine-unit", amount = 1}},
 			allow_quality = false
 		},
 		{ -- rail. This is efficient since the foundry use will give 50% to prod anyway and I don't want to compensate over that. 1 steel + 1 stick = 30 + 5 = 35, this is 2x in all case to make it feel more bulk. Rail is not going to get 
@@ -126,7 +126,7 @@ if mods["space-age"] then
 			category = "metallurgy",
 			subgroup = "vulcanus-processes",
 			order = "b[casting]-f[rail]",
-			icon = "__base__/graphics/icons/rail.png", --placeholder, TODO make own.
+			icon = "__AlternateRecipes__/graphics/icons/cast_rail.png",
 			enabled = false,
 			ingredients =
 			{
@@ -144,7 +144,7 @@ if mods["space-age"] then
 			category = "metallurgy",
 			subgroup = "vulcanus-processes",
 			order = "b[casting]-f[rail]",
-			icon = "__base__/graphics/icons/refined-concrete.png", --placeholder, TODO make own.
+			icon = "__AlternateRecipes__/graphics/icons/cast_refined_concrete.png",
 			enabled = false,
 			ingredients =
 			{
@@ -155,14 +155,14 @@ if mods["space-age"] then
 			energy_required = 20, -- a bit smaller than combined
 			allow_decomposition = false,
 			auto_recycle = false,
-			results = {{type = "item", name = "refined-concrete", amount = 10}}
+			results = {{type = "item", name = "refined-concrete", amount = 10}},
 			allow_productivity = true,
 		},
 		-- space tweak to give stone + steam for space self-sufficiency.
 		{ -- combining carbon + metallic to get stone. This should be all original resources.
 			type = "recipe",
 			name = "stone-asteroid-crushing",
-			icon = "__space-age__/graphics/icons/metallic-asteroid-crushing.png", --placeholder, TODO make own.
+			icon = "__AlternateRecipes__/graphics/icons/stone_asteroid_crushing.png",
 			category = "crushing",
 			subgroup="space-crushing",
 			order = "b-a-d",
@@ -177,7 +177,7 @@ if mods["space-age"] then
 			results =
 			{
 			  {type = "item", name = "stone", amount = 20},
-			  {type = "item", name = "metallic-asteroid-chunk", amount = 1, probability = 0.2}
+			  {type = "item", name = "metallic-asteroid-chunk", amount = 1, probability = 0.2},
 			  {type = "item", name = "carbonic-asteroid-chunk", amount = 1, probability = 0.2}
 			},
 			allow_productivity = true,
@@ -186,7 +186,7 @@ if mods["space-age"] then
 		{ -- boiling water using electric power, because it's rather obviously possible. TODO consider if this can cause a power loop
 			type = "recipe",
 			name = "water-boiling",
-			icon = "__base__/graphics/icons/fluid/steam.png"
+			icon = "__base__/graphics/icons/fluid/steam.png",
 			category = "chemistry",
 			subgroup = "fluid-recipes",
 			order = "d[other-chemistry]-b[water-boiling]",
@@ -220,9 +220,3 @@ else
 		wood_landfill_recipe, pyrolysis_recipe
 	})
 end
-
--- shared unlock section -> landfill & coal recipe is available after landfill & coal-liquefaction in particular 
-local coal_liquefaction_tech = data.raw["technology"]["coal-liquefaction"]
-table.insert(coal_liquefaction_tech["effect"], {type = "unlock-recipe", recipe = "pyrolysis-recipe",});
-local landfill_tech = data.raw["technology"]["landfill"]
-table.insert(landfill_tech["effect"], {type = "unlock-recipe", recipe = "wood-landfill",});

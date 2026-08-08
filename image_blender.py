@@ -1,8 +1,8 @@
 import os
 from PIL import Image
 
-DEFAULT_SECONDARY_ORDER = [(0, 0), (32, 0), (0, 32), (32, 32)]
-RIGHT_SECONDARY_ORDER = [(32, 0), (0, 0), (32, 32), (0, 32)]
+DEFAULT_SECONDARY_ORDER = [(0, 0), (1, 0), (0, 1), (1, 1)]
+RIGHT_SECONDARY_ORDER = [(1, 0), (0, 0), (1, 1), (0, 1)]
 
 def merge_icons(
         primary_path, secondary_path, output_path,
@@ -15,30 +15,30 @@ def merge_icons(
     if primary_align_bottom is None:
         primary_align_bottom = len(secondary_path) <= 2
 
+    primary_icon_size = int(64 * primary_scale)
     primary = Image.open(primary_path).crop((0, 0, 64, 64))
-    primary_scaled = primary.resize((int(64 * primary_scale), int(64 * primary_scale)), Image.LANCZOS)
+    primary_scaled = primary.resize((primary_icon_size, primary_icon_size), Image.LANCZOS)
+    # top left position for primary 
+    primary_x = (64 - primary_scaled.width) // 2
+    primary_y = (64 - primary_scaled.height) // 2 if not primary_align_bottom else (64 - primary_scaled.height)
 
     base = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     
     if not primary_on_top:
-        base_x = (64 - primary_scaled.width) // 2
-        base_y = (64 - primary_scaled.height) // 2 if not primary_align_bottom else (64 - primary_scaled.height)
-        base.paste(primary_scaled, (base_x, base_y), primary_scaled)
+        base.paste(primary_scaled, (primary_x, primary_y), primary_scaled)
 
-    if isinstance(secondary_path, (list, tuple)):
-        for path, pos in zip(secondary_path, RIGHT_SECONDARY_ORDER if secondary_right else DEFAULT_SECONDARY_ORDER):
-            secondary = Image.open(path).crop((0, 0, 64, 64))
-            secondary_scaled = secondary.resize((int(64 * secondary_scale), int(64 * secondary_scale)), Image.LANCZOS)
-            base.paste(secondary_scaled, pos, secondary_scaled)
-    else:
-        secondary = Image.open(secondary_path).crop((0, 0, 64, 64))
-        secondary_scaled = secondary.resize((int(64 * secondary_scale), int(64 * secondary_scale)), Image.LANCZOS)
-        base.paste(secondary_scaled, RIGHT_SECONDARY_ORDER[0] if secondary_right else DEFAULT_SECONDARY_ORDER[0], secondary_scaled)
+    secondary_icon_size = int(64 * secondary_scale)
+    secondary_offset = 64 - secondary_icon_size
+    if not isinstance(secondary_path, (list, tuple)):
+        secondary_path = [secondary_path]
+    for path, (x, y) in zip(secondary_path, RIGHT_SECONDARY_ORDER if secondary_right else DEFAULT_SECONDARY_ORDER):
+        # pos are scaled against offset; so say the secondary got a 40px size, the offset will be 64-40=24
+        secondary = Image.open(path).crop((0, 0, 64, 64))
+        secondary_scaled = secondary.resize((secondary_icon_size, secondary_icon_size), Image.LANCZOS)
+        base.paste(secondary_scaled, (x*secondary_offset, y*secondary_offset), secondary_scaled)
 
     if primary_on_top:
-        base_x = (64 - primary_scaled.width) // 2
-        base_y = (64 - primary_scaled.height) // 2 if not primary_align_bottom else (64 - primary_scaled.height)
-        base.paste(primary_scaled, (base_x, base_y), primary_scaled)
+        base.paste(primary_scaled, (primary_x, primary_y), primary_scaled)
 
     mipmap = Image.new("RGBA", (120, 64), (0, 0, 0, 0))
     mipmap.paste(base, (0, 0))
