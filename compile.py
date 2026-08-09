@@ -52,6 +52,7 @@ def zip_folder_store_mode(folder_path, output_zip_path):
                 # arcname prevents the full local directory structure from being stored
                 arcname = os.path.join(folder_path, os.path.relpath(file_path, start=folder_path)) # can be better with . instead ?
                 zipf.write(file_path, arcname=arcname)
+    return output_zip_path
                 
 
 if __name__ == "__main__":
@@ -59,8 +60,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(prog="Factorio Zipper", description="Zipping factorio mods on this level.")
     parser.add_argument("-m", "--mod", type=str, choices=["CoreDrill", "AlternateRecipes", "Greenhouse", "QuantumLab", "all"], default="all", help="Mod to zip; can use `all` to zip everything.")
     parser.add_argument("-c", "--increment", type=int, default=0, help="Increment the version number before zipping. 3-2-1 is for {version}.{major_revision}.{minor_revision} format.")
-    parser.add_argument("-l", "--changelog", type=str, default=None, help="Put in the changelog message for the current version. If used with -c, this write the log on the changed version.")
+    parser.add_argument("-l", "--changelog", type=str, nargs="+", default=None, help="Put in the changelog message for the current version. If used with -c, this write the log on the changed version.")
     parser.add_argument("-o", "--extra_output_path", type=str, default=None, help="If specified, also put a copy of the mod at this folder.")
+    parser.add_argument("-r", "--extra_output_path_clear", action="store_true", help="Set to clear previous version of the mod from the {extra_output_path}.")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO)
@@ -82,15 +84,27 @@ if __name__ == "__main__":
         with io.open(os.path.join(mod_folder, "info.json"), "w", encoding="utf-8") as infofile:
             json.dump(info, infofile, indent=2)
     if args.changelog:
+        # rejoin the changelog since it's nargs; this will allow typing up plaintext. This support \n to endline
+        if isinstance(args.changelog, list):
+          changelog_str = " ".join(args.changelog)
+        else:
+          changelog_str = str(args.changelog)
+        changelog_str = changelog_str.replace("\\n", "\n")
         changelog_path = os.path.join(mod_folder, "changelog.txt")
-        edit_changelog(changelog_path, args.changelog, version)
+        edit_changelog(changelog_path, changelog_str, version)
 
-    # store the file again 
+    # store the file in build folder
     mod_file = f"{mod_folder}_{version}.zip"
-    zip_folder_store_mode(mod_folder, mod_file)
+    true_mod_file = zip_folder_store_mode(mod_folder, os.path.join("build", mod_file))
     if args.extra_output_path:
+        # remove any old file
+        if args.extra_output_path_clear:
+          for f in os.listdir(args.extra_output_path):
+            if f.startswith(mod_folder):
+              logger.warning(f"Found same-mod file {f}, this will be removed.")
+              os.remove(os.path.join(args.extra_output_path, f))
         import shutil
         extra_output_path = os.path.join(args.extra_output_path, mod_file)
-        shutil.copyfile(mod_file, extra_output_path)
-        logger.info(f"Copied {mod_file} to {extra_output_path}")
+        shutil.copyfile(true_mod_file, extra_output_path)
+        logger.info(f"Copied {true_mod_file} to {extra_output_path}")
     logger.info("Finished.")
