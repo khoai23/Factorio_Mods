@@ -24,7 +24,7 @@ data:extend({
         name = "cd-core-drill",
         prerequisites = prerequisites,
         icon_size = 256,
-        icon = "__CoreDrill__/graphics/technology/ancient-drill.png",
+        icon = "__CoreDrill__/graphics/technology/core-extractor-icon-big.png",
         effects = {{type = "unlock-recipe", recipe = "core-drill"}},
         unit = unit,
         order = "c-a"

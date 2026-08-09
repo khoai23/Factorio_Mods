@@ -183,7 +183,7 @@ if mods["space-age"] then
 			allow_productivity = true,
 			allow_decomposition = false
 		},
-		{ -- boiling water using electric power, because it's rather obviously possible. TODO consider if this can cause a power loop
+		{ -- boiling water using electric power, because it's rather obviously possible. Very power hungry as the chem plant is very low-power (42kW minimum with 2 prod mod) and we want to ensure this is net loss in term of electricity. boiling 1 unit of water need 300 kW so 10x42 should be good enough
 			type = "recipe",
 			name = "water-boiling",
 			icon = "__base__/graphics/icons/fluid/steam.png",
@@ -194,12 +194,12 @@ if mods["space-age"] then
 			enabled = false,
 			ingredients =
 			{
-			  {type = "fluid", name = "water", amount = 10},
+			  {type = "fluid", name = "water", amount = 1},
 			},
 			energy_required = 10,
 			results =
 			{
-			  {type = "fluid", name = "steam", amount = 900, temperature = 165},
+			  {type = "fluid", name = "steam", amount = 9, temperature = 165},
 			},
 			show_amount_in_title = false,
 			allow_decomposition = false,
@@ -214,6 +214,8 @@ if mods["space-age"] then
 			}
 		},
 	})
+	
+	--additionally, artillery shells will be swapped back to its base recipe, because screw having to import 
 else
 	-- for base game, only add the shared recipe
 	data:extend({

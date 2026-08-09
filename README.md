@@ -51,6 +51,14 @@ Ideally allow growing algae/fungi that result in bioflux, because screw Gleba. T
 
 Consider if there should be a wood producing recipe as well to be used on Vulcanus, so carbon production there can be offloaded to this in small amount.
 
+## Inspector-based machine
+
+Idea is to use the `Photometric Lab` visual for this. Two ideas so far:
+- [Harder] Completely overturn the quality mechanism. In this idea, all items start on `uninspected` state and quality module shouldn't work. The machine will then allow inspecting the item to output all other actual quality. To make it balanced (no reason whatsoever to not just always run everything through the lab), should have losses or broken quality so things like science packs will just end up with roughly the same output average.
+    - Above probs don't work as-is, considering there is no incentive for inspecting late (inspecting & get legendary material early + productivity = a lot more intermediates)
+- [Easier] Just make a custom crafter to mass craft science packs in bulk.
+
+
 # Scripting
 
 Inevitably this has some helper in python:

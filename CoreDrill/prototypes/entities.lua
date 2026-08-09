@@ -39,11 +39,13 @@ local drill_fluid_boxes = { -- input & output are different; not too big of a de
   }
 }
 
+local animation_speed = 1.05
+
 data:extend({
   {
     type = "assembling-machine",
     name = "core-drill",
-    icon = "__CoreDrill__/graphics/icons/ancient-drill.png",
+    icon = "__CoreDrill__/graphics/icons/core-extractor-icon.png",
     icon_size = 64,
     flags = {"placeable-neutral", "placeable-player", "player-creation", "hide-alt-info"},
     minable = {
@@ -60,93 +62,73 @@ data:extend({
       }
     },
     module_specification = {
-      module_slots = 5,
+      module_slots = 5, -- not working somehow 
     },
     fluid_boxes = drill_fluid_boxes,
+	match_animation_speed_to_activity = false,
     graphics_set = {
-            always_draw_idle_animation  = true,
-            idle_animation = {
+            animation = {
                 layers = {
                     {
-                        filename = "__CoreDrill__/graphics/entity/ancient-drill-hr-shadow.png",
+                        filename = "__CoreDrill__/graphics/entity/core-extractor-hr-shadow.png",
                         priority = "high",
                         width = 1400,
                         height = 1400,
                         frame_count = 1,
-                        repeat_count = 1,
-                        animation_speed = 0.5,
+                        repeat_count = 120,
+                        animation_speed = animation_speed,
                         draw_as_shadow = true,
-                        scale = 0.5,
+                        scale = 0.5
                     },
                     {
-                        filename = "__CoreDrill__/graphics/entity/ancient-drill-big.png",
-                        priority = "high",
-                        width = 640,
-                        height = 640,
-                        frame_count = 1,
-
-                        animation_speed = 0.5,
-                        draw_as_shadow = false,
-                        scale = 0.55,
-                    },
+						priority = "high",
+						width = 704,
+						height = 704,
+						frame_count = 120,
+						animation_speed = animation_speed,
+						scale = 0.5,
+						blend_mode = "normal",
+						stripes = {
+							{
+								filename = "__CoreDrill__/graphics/entity/core-extractor-hr-animation-1.png",
+								width_in_frames = 8,
+								height_in_frames = 8,
+							},
+							{
+								filename = "__CoreDrill__/graphics/entity/core-extractor-hr-animation-2.png",
+								width_in_frames = 8,
+								height_in_frames = 8,
+							},
+						}
+					},
                 },
             },
             working_visualisations = {
-                {
+                {	
+					--render_layer = "cargo-hatch",
+					secondary_draw_order = 127,
                     fadeout = true,
                     sync_fadeout = true,
                     always_draw = true,
-                    constant_speed = true,
                     animation = {
                         layers = {
                             {
-                                filename = "__CoreDrill__/graphics/entity/ancient-drill-hr-shadow.png",
-                                priority = "high",
-                                width = 1400,
-                                height = 1400,
-                                frame_count = 1,
-                                repeat_count = 120,
-                                animation_speed = 0.5,
-                                draw_as_shadow = true,
-                                scale = 0.5,
-                            },
-                            {
                                 priority = "high",
                                 width = 704,
                                 height = 704,
                                 frame_count = 120,
-                                animation_speed = 0.5,
+                                animation_speed = animation_speed,
                                 scale = 0.5,
-                                draw_as_light = true,
-                                blend_mode = "additive",
+                                draw_as_glow = true,
+								blend_mode = "additive",
                                 stripes = {
                                     {
-                                        filename = "__CoreDrill__/graphics/entity/ancient-drill-hr-animation-emission-1.png",
+                                        filename = "__CoreDrill__/graphics/entity/core-extractor-hr-emission-1.png",
                                         width_in_frames = 8,
                                         height_in_frames = 8,
                                     },
                                     {
-                                        filename = "__CoreDrill__/graphics/entity/ancient-drill-hr-animation-emission-2.png",
-                                        width_in_frames = 8,
-                                        height_in_frames = 8,
-                                    },
-                                },
-                            },
-                            {
-                                priority = "high",
-                                width = 704,
-                                height = 704,
-                                frame_count = 120,
-                                animation_speed = 0.5,
-                                scale = 0.5,
-                                stripes = {
-                                    {
-                                        filename = "__CoreDrill__/graphics/entity/ancient-drill-hr-animation-1.png",
-                                        width_in_frames = 8,
-                                        height_in_frames = 8,
-                                    },
-                                    {
-                                        filename = "__CoreDrill__/graphics/entity/ancient-drill-hr-animation-2.png",
+                                        filename = "__CoreDrill__/graphics/entity/core-extractor-hr-emission-2.png",
                                         width_in_frames = 8,
                                         height_in_frames = 8,
                                     },
@@ -154,9 +136,10 @@ data:extend({
                             },
                         },
                     },
-                    reset_animation_when_frozen = true,
+					-- constant_speed=true,
+                    -- reset_animation_when_frozen = false,
                 },
-            },
+            }
         },
     working_sound = {
         sound = {
@@ -187,8 +170,7 @@ data:extend({
     {
       {
         property = "pressure",
-        min = 0,
-        max = 0
+        min = 1
       }
     },
   }

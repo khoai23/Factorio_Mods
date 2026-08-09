@@ -1,3 +1,7 @@
+Version: 0.1.4
+Date: 09 Aug 2026
+  Updated animation with proper glow properties
+--------------------
 Version: 0.1.3
 Date: 08 Aug 2026
   Basic working version, running on all surfaces

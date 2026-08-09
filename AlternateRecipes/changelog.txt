@@ -1,3 +1,7 @@
+Version: 0.0.2
+Date: 08 Aug 2026
+  Added localization, fixing water boiling being too efficient
+--------------------
 Version: 0.0.1
 Date: 08 Aug 2026
   Barebone working version
