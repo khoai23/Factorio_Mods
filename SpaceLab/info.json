@@ -1,0 +1,8 @@
+{
+  "name": "SpaceLab",
+  "version": "0.1.0",
+  "title": "Space Lab",
+  "author": "khoai23",
+  "factorio_version": "1.1",
+  "dependencies": ["base >= 1.1.0"]
+}
