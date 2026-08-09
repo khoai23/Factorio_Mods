@@ -1,8 +1,12 @@
 {
   "name": "SpaceLab",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "title": "Space Lab",
   "author": "khoai23",
-  "factorio_version": "1.1",
-  "dependencies": ["base >= 1.1.0"]
+  "factorio_version": "2.0",
+  "dependencies": [
+    "base >= 1.1",
+    "space-age >= 2.0.0"
+  ],
+  "description": "Add a Space-only Quantum Lab that can function as a biolab alternative."
 }
