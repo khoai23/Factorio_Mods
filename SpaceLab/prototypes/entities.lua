@@ -139,10 +139,12 @@ data:extend({
       "production-science-pack",
       "utility-science-pack"
     },
+    science_pack_drain_rate_percent = 50,
     energy_source = {
       type = "electric",
       usage_priority = "secondary-input",
-      emissions_per_minute = { pollution = 8 }
+      emissions_per_minute = { pollution = 8 },
+      drain = "20kW"
     },
     energy_usage = "300kW",
     module_slots = 6
