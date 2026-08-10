@@ -1,3 +1,7 @@
+Version: 0.0.4
+Date: 10 Aug 2026
+  Add restriction on Space Lab
+--------------------
 Version: 0.0.3
 Date: 10 Aug 2026
   Set science mod to 0.33 + quality effect
