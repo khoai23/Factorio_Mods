@@ -1,6 +1,18 @@
 local animation_speed = 0.5
 local frame_count = 100
 
+-- Apply surface conditions based on setting
+local surface_conditions = {}
+if settings.startup["space-lab-restrict-to-space"].value then
+  surface_conditions = {
+    {
+      property = "pressure",
+      min = 0,
+      max = 0
+    }
+  }
+end
+
 data:extend({
   {
     type = "lab",
@@ -22,13 +34,7 @@ data:extend({
     },
 	collision_box = {{-3.3, -2.8}, {3.3, 2.8}},
 	selection_box = {{-3.3, -2.8}, {3.3, 2.8}},
-    surface_conditions = {
-      {
-        property = "pressure",
-        min = 0,
-		max = 0
-      }
-    },
+    surface_conditions = surface_conditions,
     match_animation_speed_to_activity = false,
     
     on_animation = {
@@ -130,7 +136,7 @@ data:extend({
       },
       max_sounds_per_type = 3
     },
-    researching_speed = 16,
+    researching_speed = 10,
     inputs = {
       "automation-science-pack",
       "logistic-science-pack",
@@ -139,8 +145,7 @@ data:extend({
       "production-science-pack",
       "utility-science-pack"
     },
-    science_pack_drain_rate_percent = 33,
-	uses_quality_drain_modifier = true,
+    science_pack_drain_rate_percent = 50,
     energy_source = {
       type = "electric",
       usage_priority = "secondary-input",
