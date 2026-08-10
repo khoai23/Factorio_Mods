@@ -58,4 +58,64 @@ local function space_lab_restriction(event)
 	end
 end
 
+-- see if I can block blueprint with this.
+-- nope
+local function space_lab_blueprint_restriction(event)
+	local item = event.item
+	if item.name == "space-lab" then
+		local allowed = true
+		local reason = nil
+		
+		-- Check per-surface limit
+		local lab_allowed_count = settings.startup["space-lab-per-surface"].value
+		if lab_allowed_count > 0 then
+			allowed = check_entity_count_on_surface(item, lab_allowed_count)
+			if not allowed then
+				reason = {"cant-build-reason.you-can-only-build-x-y-per-surface", lab_allowed_count, entity.localised_name}
+			end
+		end
+		
+		-- if doesn't work, attempt to remove the blueprint from that location
+		local entities = event.surface.find_entities(event.area);
+		for _, e in ipairs(entities) do 
+			e.destroy()
+		end
+	end
+end
+-- script.on_event(defines.events.on_player_setup_blueprint, space_lab_restriction)
+
+-- see if I can block the placing operation BEFORE it got pasted.
+-- nope
+local function space_lab_placement_restriction(event)
+	-- get player, get surface, use the surface to try finding the entity
+	local player = game.get_player(event.player_index)
+	local entity = player.physical_surface.find_entity("space-lab", event.position)
+	if entity and entity.name == "space-lab" then
+		local allowed = true
+		local reason = nil
+		
+		-- Check per-surface limit
+		local lab_allowed_count = settings.startup["space-lab-per-surface"].value
+		if lab_allowed_count > 0 then
+			allowed = check_entity_count_on_surface(entity, lab_allowed_count)
+			if not allowed then
+				reason = {"cant-build-reason.you-can-only-build-x-y-per-surface", lab_allowed_count, entity.localised_name}
+			end
+		end
+		
+		-- notify the player; since it always have a player it should be ok. TODO consider if ghost
+		local item_to_return = {name = entity.name, count = 1}
+		return_items(event, item_to_return)
+		player.create_local_flying_text{
+			text = reason,
+			create_at_cursor = true
+		}
+		
+		return false
+	end
+end
+--script.on_event(defines.events.on_pre_build, space_lab_placement_restriction)
+
 script.on_event(defines.events.on_built_entity, space_lab_restriction)
+script.on_event(defines.events.on_robot_built_entity, space_lab_restriction)
+script.on_event(defines.events.on_space_platform_built_entity, space_lab_restriction)
