@@ -17,7 +17,7 @@ data:extend({
   {
     type = "lab",
     name = "space-lab",
-    icon = "__SpaceLab__/graphics/entity/quantum-stabilizer-icon.png",
+    icon = "__SpaceLab__/graphics/icons/quantum-stabilizer-icon.png",
     icon_size = 64,
     flags = {"placeable-neutral", "placeable-player", "player-creation"},
     minable = {mining_time = 0.5, result = "space-lab"},
