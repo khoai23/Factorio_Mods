@@ -20,8 +20,8 @@ data:extend({
         percent = 70
       }
     },
-	collision_box = {{-2.8, -2.8}, {2.8, 2.8}},
-	selection_box = {{-2.8, -2.8}, {2.8, 2.8}},
+	collision_box = {{-3.3, -2.8}, {3.3, 2.8}},
+	selection_box = {{-3.3, -2.8}, {3.3, 2.8}},
     surface_conditions = {
       {
         property = "pressure",
@@ -130,7 +130,7 @@ data:extend({
       },
       max_sounds_per_type = 3
     },
-    researching_speed = 10,
+    researching_speed = 16,
     inputs = {
       "automation-science-pack",
       "logistic-science-pack",
@@ -139,7 +139,8 @@ data:extend({
       "production-science-pack",
       "utility-science-pack"
     },
-    science_pack_drain_rate_percent = 50,
+    science_pack_drain_rate_percent = 33,
+	uses_quality_drain_modifier = true,
     energy_source = {
       type = "electric",
       usage_priority = "secondary-input",
