@@ -61,9 +61,6 @@ data:extend({
         percent = 70
       }
     },
-    module_specification = {
-      module_slots = 5, -- not working somehow 
-    },
     fluid_boxes = drill_fluid_boxes,
 	match_animation_speed_to_activity = false,
     graphics_set = {
@@ -139,7 +136,24 @@ data:extend({
 					-- constant_speed=true,
                     -- reset_animation_when_frozen = false,
                 },
-            }
+            },
+			frozen_patch = {
+				priority = "high",
+				sheets = {
+					{
+						filename = "__CoreDrill__/graphics/entity/core-extractor-hr-frozen-1.png",
+						width = 704,
+						height = 704,
+						scale = 0.5
+					},
+					{
+						filename = "__CoreDrill__/graphics/entity/core-extractor-hr-frozen-2.png",
+						width = 704,
+						height = 704,
+						scale = 0.5
+					},
+				},
+			}
         },
     working_sound = {
         sound = {
@@ -150,18 +164,23 @@ data:extend({
         fade_in_ticks = 4, -- Smooth fade-in effect for sound
         fade_out_ticks = 20, -- Smooth fade-out effect for sound
     },
-    energy_usage = "1800kW",
+    energy_usage = "4200kW",
     crafting_speed = 1,
     crafting_categories = {"drill-crafting-category"},
-    ingredient_count = 2,
+	module_slots = settings.startup["core-drill-module-slot"].value or nil, -- use user-choice module slot
     allowed_effects = {"consumption", "speed", "pollution"}, -- maybe allow quality?
+	icons_positioning =
+    {
+      {inventory_index = defines.inventory.assembling_machine_modules, shift = {0, 1.25}}
+    },
     energy_source =
     {
       type = "electric",
       usage_priority = "secondary-input",
       emissions_per_minute = { pollution = 200 },
-      drain = "20kW"
+      -- drain = "20kW" -- this is "passive" drain; aka doesn't matter at all on non-battery type
     },
+    heating_energy = "100kW", --try to show frozen state on aquilo
 	collision_box = {{-5.1, -5.1}, {5.1, 5.1}},
 	selection_box = {{-5.5, -5.5}, {5.5, 5.5}},
 	storage_output_offset = {0, 5.6}, 
@@ -173,5 +192,7 @@ data:extend({
         min = 1
       }
     },
+	-- see if can force this from outside landfill area
+	-- tile_buildability_rules ={ {area = {{-5.1, -5.1}, {5.1, 5.1}}, required_tiles = {layers = {ground_tile = true}}, colliding_tiles = {layers = {landfill = true}}, remove_on_collision = true} },
   }
 })

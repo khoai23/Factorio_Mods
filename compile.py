@@ -58,7 +58,7 @@ def zip_folder_store_mode(folder_path, output_zip_path):
 if __name__ == "__main__":
     import argparse, json, io
     parser = argparse.ArgumentParser(prog="Factorio Zipper", description="Zipping factorio mods on this level.")
-    parser.add_argument("-m", "--mod", type=str, choices=["CoreDrill", "AlternateRecipes", "Greenhouse", "QuantumLab", "all"], default="all", help="Mod to zip; can use `all` to zip everything.")
+    parser.add_argument("-m", "--mod", type=str, choices=["CoreDrill", "AlternateRecipes", "RadioStation", "Greenhouse", "SpaceLab", "all"], default="all", help="Mod to zip; can use `all` to zip everything.")
     parser.add_argument("-c", "--increment", type=int, default=0, help="Increment the version number before zipping. 3-2-1 is for {version}.{major_revision}.{minor_revision} format.")
     parser.add_argument("-l", "--changelog", type=str, nargs="+", default=None, help="Put in the changelog message for the current version. If used with -c, this write the log on the changed version.")
     parser.add_argument("-o", "--extra_output_path", type=str, default=None, help="If specified, also put a copy of the mod at this folder.")

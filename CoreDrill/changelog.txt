@@ -1,3 +1,7 @@
+Version: 0.1.5
+Date: 10 Aug 2026
+  Add frozen graphic and module slots
+--------------------
 Version: 0.1.4
 Date: 09 Aug 2026
   Updated animation with proper glow properties
