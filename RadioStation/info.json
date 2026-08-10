@@ -1,0 +1,13 @@
+{
+    "name": "RadioStation",
+    "version": "0.0.1",
+    "title": "Radio Station",
+    "author": "Lepheel",
+    "description": "Tweaked from radio-station of Lepheel. Basically the same thing, except with glows.",
+    "dependencies": [
+        "base",
+		"! radio-station"
+    ],
+    "factorio_version": "2.0",
+    "space_travel_required": false
+}

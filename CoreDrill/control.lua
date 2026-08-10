@@ -108,3 +108,4 @@ local function core_drill_restriction(event)
 end
 
 script.on_event(defines.events.on_built_entity, core_drill_restriction)
+script.on_event(defines.events.on_robot_built_entity, core_drill_restriction)
