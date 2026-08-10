@@ -1,15 +1,43 @@
 local animation_speed = 0.5
 local frame_count = 100
 
--- Apply surface conditions based on setting
+-- Apply surface conditions based on setting AND Space Age mod
 local surface_conditions = {}
-if settings.startup["space-lab-restrict-to-space"].value then
+if mods["space-age"] and settings.startup["space-lab-restrict-to-space"].value then
   surface_conditions = {
     {
       property = "pressure",
       min = 0,
       max = 0
     }
+  }
+end
+
+-- Define inputs based on Space Age availability
+local inputs
+if mods["space-age"] then
+  inputs = {
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "production-science-pack",
+    "utility-science-pack",
+    "space-science-pack",
+    "metallurgic-science-pack",
+    "agricultural-science-pack",
+    "electromagnetic-science-pack",
+    "cryogenic-science-pack",
+    "promethium-science-pack"
+  }
+else
+  inputs = {
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "production-science-pack",
+    "utility-science-pack"
   }
 end
 
@@ -137,14 +165,7 @@ data:extend({
       max_sounds_per_type = 3
     },
     researching_speed = 16,
-    inputs = {
-      "automation-science-pack",
-      "logistic-science-pack",
-      "military-science-pack",
-      "chemical-science-pack",
-      "production-science-pack",
-      "utility-science-pack"
-    },
+    inputs = inputs,
     science_pack_drain_rate_percent = 33,
     uses_quality_drain_modifier = true,
     energy_source = {
@@ -152,6 +173,11 @@ data:extend({
       usage_priority = "secondary-input",
       emissions_per_minute = { pollution = 8 },
       drain = "20kW"
+    },
+    icons_positioning =
+    {
+      {inventory_index = defines.inventory.lab_modules, shift = {0, 0.9}},
+      {inventory_index = defines.inventory.lab_input, shift = {0, -1.2}, max_icons_per_row = 8}
     },
     energy_usage = "300kW",
     module_slots = 6

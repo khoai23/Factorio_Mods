@@ -1,3 +1,7 @@
+Version: 0.0.8
+Date: 11 Aug 2026
+  Add proper tech and base game support
+--------------------
 Version: 0.0.4
 Date: 10 Aug 2026
   Add restriction on Space Lab
