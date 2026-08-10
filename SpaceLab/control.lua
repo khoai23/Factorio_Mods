@@ -1,7 +1,7 @@
 -- Check if the entity count on the surface is at the threshold; if yes, return false
 local function check_entity_count_on_surface(entity, threshold)
 	local surface_count = entity.surface.count_entities_filtered({name = entity.name})
-	return surface_count < threshold
+	return surface_count <= threshold
 end
 
 -- Helper to return items to player, bot, or ground
@@ -45,7 +45,7 @@ local function space_lab_restriction(event)
 		
 		-- If not allowed, return the item and notify the player
 		if not allowed then
-			local item_to_return = {name = entity.name, count = 1}
+			local item_to_return = {name = entity.name, count = 1, quality = entity.quality}
 			return_items(event, item_to_return)
 			if event.player_index then
 				local player = game.get_player(event.player_index)
