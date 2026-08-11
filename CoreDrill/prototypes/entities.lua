@@ -41,8 +41,7 @@ local drill_fluid_boxes = { -- input & output are different; not too big of a de
 
 local animation_speed = 1.05
 
-data:extend({
-  {
+local core_drill = {
     type = "assembling-machine",
     name = "core-drill",
     icon = "__CoreDrill__/graphics/icons/core-extractor-icon.png",
@@ -194,5 +193,41 @@ data:extend({
     },
 	-- see if can force this from outside landfill area
 	-- tile_buildability_rules ={ {area = {{-5.1, -5.1}, {5.1, 5.1}}, required_tiles = {layers = {ground_tile = true}}, colliding_tiles = {layers = {landfill = true}}, remove_on_collision = true} },
-  }
-})
+}
+
+if settings.startup["core-drill-frozen-graphic"].value then
+	-- frozen version. This is basically the same entity with a different graphic, not vulnerable to freezing & should be hidden
+	-- look pretty jank so default to false
+	local core_drill_frozen = table.deepcopy(core_drill);
+	-- bugger, this thing use index instead of index0
+	core_drill_frozen.graphics_set.animation.layers[2] = {
+		priority = "high",
+		width = 704,
+		height = 704,
+		frame_count = 120,
+		animation_speed = animation_speed,
+		scale = 0.5,
+		blend_mode = "normal",
+		stripes = {
+			{
+				filename = "__CoreDrill__/graphics/entity/core-extractor-hr-frozen-1.png",
+				width_in_frames = 8,
+				height_in_frames = 8,
+			},
+			{
+				filename = "__CoreDrill__/graphics/entity/core-extractor-hr-frozen-2.png",
+				width_in_frames = 8,
+				height_in_frames = 8,
+			},
+		}
+	}
+	core_drill_frozen.graphics_set.frozen_patch = nil
+	core_drill_frozen.heating_energy = nil
+	core_drill_frozen.localised_name = {"entity-name.core-drill"}
+	core_drill_frozen.name = "core-drill-frozen"
+
+	data:extend({core_drill, core_drill_frozen})
+else 
+	-- normal mode only have the base drill variant
+	data:extend({core_drill})
+end

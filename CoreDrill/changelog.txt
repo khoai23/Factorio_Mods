@@ -1,3 +1,7 @@
+Version: 0.1.6
+Date: 11 Aug 2026
+  Added frozen graphic animation (look fugly)
+--------------------
 Version: 0.1.5
 Date: 10 Aug 2026
   Add frozen graphic and module slots

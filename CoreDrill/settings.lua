@@ -26,5 +26,11 @@ data:extend({
         name = "core-drill-mining-research",
         setting_type = "startup",
 		default_value = true
+    },
+	{
+        type = "bool-setting",
+        name = "core-drill-frozen-graphic",
+        setting_type = "startup",
+		default_value = false
     }
 })
