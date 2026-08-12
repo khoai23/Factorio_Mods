@@ -75,7 +75,7 @@ local function core_drill_restriction(event)
 	local entity = event.entity
 	if entity.name == "core-drill" then
 		-- if on aquilo + frozen-graphic, destroy this entity and create the "core-drill-frozen" variant
-		if use_frozen_graphic and entity.surface.name == "aquilo" and then
+		if use_frozen_graphic and entity.surface.name == "aquilo" then
 			local surface = entity.surface
 			local frozen_replacement = {name="core-drill-frozen", position=entity.position, quality=entity.quality, force=entity.force, create_build_effect_smoke=false}
 			entity.destroy()
