@@ -1,0 +1,6 @@
+Version: 0.1.0
+Date: ???
+  Changes:
+    - Initial version: greenhouse entity with wood->bioflux (nauvis/gleba) and wood-growing (vulcanus/fulgora/aquilo/space), one locked recipe per surface.
+    - Wood->stone chemistry recipe for chemical plants on the surfaces without native stone (fulgora/aquilo/space).
+    - Placeholder graphics (biochamber deepcopy) until Hurricane46 greenhouse art is added.
