@@ -1,0 +1,12 @@
+{
+  "name": "Greenhouse",
+  "version": "0.1.0",
+  "title": "Greenhouse",
+  "author": "khoai23",
+  "factorio_version": "2.0",
+  "dependencies": [
+    "base >= 1.1",
+    "space-age >= 2.0.0"
+  ],
+  "description": "A greenhouse that converts wood into bioflux, or grows wood from water & calcite where trees won't. No modules, no beacons."
+}
